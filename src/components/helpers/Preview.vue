@@ -200,6 +200,7 @@ export default {
 				:src="image && image.src"
 				:class="classes.image"
 				:style="imageStyle"
+				v-bind="image.withCredentials ? { crossorigin: 'use-credentials' } : {}"
 			/>
 		</div>
 	</div>
