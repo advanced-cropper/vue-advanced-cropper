@@ -155,11 +155,12 @@ export default {
 	},
 	mounted() {
 		this.onChangeImage();
-		this.$refs.image.addEventListener('load', () => {
-			this.refreshImage();
-		});
+		this.$refs.image.addEventListener('load', this.refreshImage);
 		window.addEventListener('resize', this.refresh);
 		window.addEventListener('orientationchange', this.refresh);
+	},
+	beforeUnmount() {
+		this.$refs.image.removeEventListener('load', this.refreshImage);
 	},
 	unmounted() {
 		window.removeEventListener('resize', this.refresh);
